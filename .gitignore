@@ -41,3 +41,8 @@ app-example
 # generated native folders
 /ios
 /android
+
+# palm scans and Firebase service account keys: never commit
+vein_database_hybrid/
+*firebase-adminsdk*.json
+serviceAccount*.json

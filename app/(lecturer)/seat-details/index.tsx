@@ -1,8 +1,9 @@
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { Image, Modal, Text, TouchableOpacity, View } from "react-native";
-import { styles } from "./_styles"; // Assuming styles are defined elsewhere
+import { styles } from "./_styles";
 
+// Helper to fix GitHub image URLs
 const fixImageUrl = (url: string) => {
   if (url && url.includes("github.com") && url.includes("blob")) {
     return url.replace("github.com", "raw.githubusercontent.com").replace("/blob", "");
@@ -10,10 +11,25 @@ const fixImageUrl = (url: string) => {
   return url;
 };
 
-export default function SeatDetails({ visible, student, onClose, getSeatColor, updateStatus, formatTime }: any) {
+// ➕ ADDED: Props for new handlers
+export default function SeatDetails({ 
+    visible, 
+    student, 
+    onClose, 
+    getSeatColor, 
+    updateStatus, 
+    onMarkOut, 
+    onMarkIn, 
+    isOut, 
+    formatTime 
+}: any) {
+    
   if (!student) return null;
 
   const imageUrl = fixImageUrl(student.image_url);
+
+  // Only allow "Mark Out" if status is "Present" and they aren't already out
+  const canMarkOut = student.status === "Present" && !isOut;
 
   return (
     <Modal
@@ -38,7 +54,7 @@ export default function SeatDetails({ visible, student, onClose, getSeatColor, u
           <View style={styles.modalBody}>
             <View style={styles.profileRow}>
               <Image
-                source={{ uri: imageUrl || 'fallback_image_url_here' }}  // Fallback image URL
+                source={{ uri: imageUrl || 'https://via.placeholder.com/150' }} 
                 style={styles.profileImage}
               />
               <View style={styles.textInfo}>
@@ -55,8 +71,9 @@ export default function SeatDetails({ visible, student, onClose, getSeatColor, u
 
               <Text style={styles.infoLabel}>
                 Status:{" "}
+                {/*Show 'OUT (Toilet)' if isOut is true */}
                 <Text style={{ color: getSeatColor(student), fontWeight: "bold" }}>
-                  {student.status || "Not Available"}
+                  {isOut ? "OUT (Toilet)" : (student.status || "Not Available")}
                 </Text>
               </Text>
 
@@ -69,33 +86,65 @@ export default function SeatDetails({ visible, student, onClose, getSeatColor, u
             {/* ACTION BUTTONS */}
             <Text style={styles.updateTitle}>Update Status</Text>
 
-            <TouchableOpacity
-              style={[styles.actionBtn, { backgroundColor: "#22c55e" }]}
-              onPress={() => updateStatus("Present")}
-            >
-              <Text style={styles.btnText}>✓ Mark Present</Text>
-            </TouchableOpacity>
+            <View style={{ gap: 10 }}>           
+                <TouchableOpacity
+                    style={[
+                        styles.actionBtn, 
+                        { backgroundColor: "#22c55e" },
+                        isOut && { opacity: 0.5 } // ✏️ Visual feedback
+                    ]}
+                    onPress={() => updateStatus("Present")}
+                    disabled={isOut} // ✏️ Locked during bathroom break
+                >
+                    <Text style={styles.btnText}>✓ Mark Present</Text>
+                </TouchableOpacity>
 
-            <TouchableOpacity
-              style={[styles.actionBtn, { backgroundColor: "#f59e0b" }]}
-              onPress={() => updateStatus("Toilet")}
-            >
-              <Text style={styles.btnText}>⏳ Mark Bathroom</Text>
-            </TouchableOpacity>
+                <TouchableOpacity
+                    style={[
+                        styles.actionBtn, 
+                        { backgroundColor: "#ef4444" },
+                        isOut && { opacity: 0.5 } // Visual feedback
+                    ]}
+                    onPress={() => updateStatus("Absent")}
+                    disabled={isOut} // ✏️ Locked during bathroom break
+                >
+                    <Text style={styles.btnText}>✕ Mark Absent</Text>
+                </TouchableOpacity>
 
-            <TouchableOpacity
-              style={[styles.actionBtn, { backgroundColor: "#ef4444" }]}
-              onPress={() => updateStatus("Absent")}
-            >
-              <Text style={styles.btnText}>✕ Mark Absent</Text>
-            </TouchableOpacity>
+                {isOut ? (
+                    <TouchableOpacity
+                        style={[styles.actionBtn, { backgroundColor: "#3b82f6" }]} // Blue for Return
+                        onPress={onMarkIn}
+                    >
+                        <Text style={styles.btnText}>↩ Mark In (Returned)</Text>
+                    </TouchableOpacity>
+                ) : (
+                    <TouchableOpacity
+                        // Disable if not "Present"
+                        style={[
+                            styles.actionBtn, 
+                            { backgroundColor: "#f59e0b" },
+                            !canMarkOut && { opacity: 0.5 } 
+                        ]}
+                        onPress={onMarkOut}
+                        disabled={!canMarkOut} 
+                    >
+                        <Text style={styles.btnText}>⚠ Mark Out (Toilet)</Text>
+                    </TouchableOpacity>
+                )}
 
-            <TouchableOpacity
-              style={[styles.actionBtn, { backgroundColor: "#334155" }]}
-              onPress={() => updateStatus("Pending")}
-            >
-              <Text style={styles.btnText}>↺ Reset to Pending</Text>
-            </TouchableOpacity>
+                <TouchableOpacity
+                    style={[
+                        styles.actionBtn, 
+                        { backgroundColor: "#334155" },
+                        isOut && { opacity: 0.5 } // Visual feedback: fade button if disabled
+                    ]}
+                    onPress={() => updateStatus("Pending")}
+                    disabled={isOut} // Prevents clicking if isOut is true
+                >
+                    <Text style={styles.btnText}>↺ Reset to Pending</Text>
+                </TouchableOpacity>
+            </View>
           </View>
         </View>
       </View>

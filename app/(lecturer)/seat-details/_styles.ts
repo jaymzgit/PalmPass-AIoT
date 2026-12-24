@@ -68,3 +68,5 @@ export const styles = StyleSheet.create({
   },
   btnText: { color: "white", fontSize: 14, fontWeight: "bold" },
 });
+
+export default function Styles() { return null; }

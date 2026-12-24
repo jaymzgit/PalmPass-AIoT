@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#0f172a" },
 
   // Header wrapper with border at the bottom
-  headerWrapper: {
+  headerWrapper: { 
     backgroundColor: "#1e293b",
     borderBottomWidth: 1,
     borderBottomColor: "#334155",
@@ -15,17 +15,18 @@ export const styles = StyleSheet.create({
   navBar: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "space-between",
     paddingHorizontal: 16,
     paddingVertical: 13,
     backgroundColor: "#1e293b",
   },
 
-  navLeft: { width: 40, alignItems: "flex-start" },
-  navCenter: { flex: 1, alignItems: "center", justifyContent: "center" },
+  navLeft: { width: 40 },
+  navCenter: { flex: 1, alignItems: "center" ,justifyContent:"center",paddingTop: 10},
   navRight: { width: 40, alignItems: "flex-end" },
-  navTitle: { color: "white", fontSize: 18, fontWeight: "bold" },
-  navSubtitle: { color: "white", fontSize: 14 },
-  navSub: { color: "#94a3b8", fontSize: 12, marginTop: 2 },
+  navTitle: { color: "white", fontSize: 18, fontWeight: "bold",marginBottom:-5},
+  navSubtitle: { color: "white", fontSize: 14, marginBottom:1},
+  navSub: { color: "#94a3b8", fontSize: 14 , marginTop:10},
 
   // Separator line between title and search
   headerSeparator: {
@@ -34,8 +35,8 @@ export const styles = StyleSheet.create({
   },
 
   // Search bar now inside header
-  searchContainer: {
-    paddingHorizontal: 16,
+  searchContainer: { 
+    paddingHorizontal: 16, 
     paddingTop: 12,
     paddingBottom: 16,
     backgroundColor: "#1e293b",
@@ -66,7 +67,7 @@ export const styles = StyleSheet.create({
   legendContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 2,
+    marginTop:2,
     marginBottom: 20,
     paddingHorizontal: 20,
   },
@@ -79,22 +80,19 @@ export const styles = StyleSheet.create({
   gridContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
-    justifyContent: "space-between",
+    justifyContent: "flex-start",
+    paddingHorizontal: 2,
   },
 
   seat: {
-    width: "32%",
-    aspectRatio: 1.1,
-    borderRadius: 10,
-    marginBottom: 12,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingVertical: 10,
-    paddingHorizontal: 4,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    elevation: 4,
+    width: '30.5%',             
+    aspectRatio: 1,               
+    margin: '1.4%',               
+    backgroundColor: "#334155",
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
   },
   seatNumber: { color: "white", fontSize: 20, fontWeight: "800" },
   seatName: {
@@ -142,3 +140,5 @@ export const styles = StyleSheet.create({
   tabText: { color: "#64748b", fontSize: 11, marginTop: 4, fontWeight: "600" },
   tabTextActive: { color: "#38bdf8", fontWeight: "bold" },
 });
+
+export default function Styles() { return null; }
